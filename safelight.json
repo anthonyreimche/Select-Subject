@@ -1,0 +1,21 @@
+{
+  "id": "select-subject",
+  "name": "Select Subject",
+  "version": "1.0.0",
+  "description": "A one-click mask component for the photo's main subject, found on your computer by a model that follows fine edges closely. Fine-tune it with Edge and Feather.",
+  "author": "Anthony Reimche",
+  "main": "dist/index.js",
+  "license": "GPL-3.0-or-later",
+  "categories": ["tone"],
+  "keywords": ["mask", "select subject", "subject", "segmentation", "portrait", "selection"],
+  "repository": "anthonyreimche/Select-Subject",
+  "worksWith": ["anthonyreimche/masking"],
+  "minAppVersion": "3.2.11",
+  "permissions": {
+    "network": [
+      "https://huggingface.co",
+      "https://*.hf.co"
+    ],
+    "reason": "Downloads its subject model (about 115 MB) once, from Hugging Face, when you first ask for it. Select Background uses the same file, so it is downloaded once for both."
+  }
+}
