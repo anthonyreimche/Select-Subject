@@ -4,7 +4,7 @@
 //
 // Import its types with `import type`. It declares a few of the host's
 // functions for their types only; reach those through `api`.
-// Safelight 3.2.11. GPL-3.0-only.
+// Safelight 3.2.10. GPL-3.0-only.
 
 import type { ButtonHTMLAttributes, CSSProperties, ComponentType, DOMAttributes, DragEvent, InputHTMLAttributes, JSX, MemoExoticComponent, MouseEvent, MouseEventHandler, ReactNode, Ref, RefObject, TextareaHTMLAttributes } from "react";
 import type { StoreApi, UseBoundStore } from "zustand";
@@ -3685,12 +3685,12 @@ export interface SafelightAPI {
          *  the copy fails, with the project open again as it was. A call made while
          *  a project opens waits for it; calls made while one runs share it. It
          *  can't be undone from here. A library source's catalogue is always kept
-         *  here. Needs Safelight 3.2.11. */
+         *  here. Needs Safelight 3.2.10. */
         keepOnThisComputer(): Promise<boolean>;
         /** Whether the open project's catalogue is kept on this computer. Needs
-         *  Safelight 3.2.11. */
+         *  Safelight 3.2.10. */
         isKeptOnThisComputer(): boolean;
-        /** isKeptOnThisComputer as a React hook. Needs Safelight 3.2.11. */
+        /** isKeptOnThisComputer as a React hook. Needs Safelight 3.2.10. */
         useKeptOnThisComputer(): boolean;
     };
     /** Bring files into the open project from outside it (a tether, a watch
@@ -3871,7 +3871,7 @@ export interface SafelightAPI {
     /** Run a model that finds something in a photo (a subject, the sky) on the
      *  person's computer, once per photo for every extension that names the
      *  same file, and draw its mask with Edge and Feather: see ImageModelsAPI.
-     *  Needs Safelight 3.2.11; absent on older builds. */
+     *  Needs Safelight 3.2.10; absent on older builds. */
     imageModels: ImageModelsAPI;
     /** Keep a sign-in token or a key encrypted by the OS keychain: see
      *  SecretsAPI. Needs Safelight 3.2.5. */
@@ -4855,9 +4855,9 @@ export interface ProjectState {
     /** Why the last catalogue save failed, while saves keep failing; null = saved. */
     saveError: string | null;
     /** Whether the open project's catalogue is kept on this computer. Needs
-     *  Safelight 3.2.11. */
+     *  Safelight 3.2.10. */
     keptOnThisComputer: boolean;
-    /** `api.project.keepOnThisComputer`. Needs Safelight 3.2.11. */
+    /** `api.project.keepOnThisComputer`. Needs Safelight 3.2.10. */
     keepOnThisComputer: () => Promise<boolean>;
     dismissOpenError: () => void;
     dismissStorageNotice: () => void;
@@ -5027,7 +5027,8 @@ export interface NativeFsBridge {
     releaseProjectLock?(workingDir: string, token: string): Promise<void>;
 }
 
-/** The answer to NativeFsBridge.lockProject. */
+/** The answer to NativeFsBridge.lockProject. `holder` says where the one holding
+ *  it runs. */
 export type ProjectLockResult = {
     ok: true;
     token: string;
@@ -5035,6 +5036,7 @@ export type ProjectLockResult = {
 } | {
     ok: false;
     heldBy: LockInfo;
+    holder: LockHolderPlace;
 };
 
 /** In-app updater. Privileged: install() fetches and runs a release installer
@@ -5313,7 +5315,7 @@ export interface NativeNetBridge {
     /** Files extensions download once and keep under the app's data folder,
      *  named by their SHA-256 and shared by every extension that uses them
      *  (api.network.cachedFile). `abort(downloadId)` stops a download. `url` (from
-     *  3.2.11) lets an extension whose manifest declares its origin use a copy
+     *  3.2.10) lets an extension whose manifest declares its origin use a copy
      *  another extension downloaded. Optional: absent before Safelight 3.2.10. */
     fileStatus?(id: string, sha256: string, bytes?: number, url?: string): Promise<"missing" | "ready">;
     fileDownload?(id: string, downloadId: string, spec: {
@@ -5694,7 +5696,7 @@ export interface CachedFileSpec {
  *  NetworkAPI.cachedFile. */
 export interface CachedFile {
     /** Whether a copy is kept for you, without reading it: one you downloaded,
-     *  or (3.2.11) one another extension downloaded from this same `url`, since
+     *  or (3.2.10) one another extension downloaded from this same `url`, since
      *  your manifest declares its origin, unless you removed it since. */
     status(): Promise<"missing" | "ready">;
     /** Download the file and keep it once its SHA-256 matches, unless a good copy
@@ -5712,7 +5714,7 @@ export interface CachedFile {
      *  is removed then, so the next `download` fetches it anew. */
     load(): Promise<ArrayBuffer>;
     /** Let go of the kept copy: it is removed once no other extension uses it
-     *  (3.2.11), and isn't yours again until you `download` it. */
+     *  (3.2.10), and isn't yours again until you `download` it. */
     remove(): Promise<void>;
 }
 
@@ -5765,7 +5767,7 @@ export interface NetworkAPI {
      *  updates, such as a model: fetched from an origin your manifest declares in
      *  `permissions.network`, kept only when its SHA-256 matches, and checked
      *  again on every `load`. Files are kept in Safelight's own data folder, and
-     *  the `slu` engine reads the same copies. From 3.2.11 a file is kept once,
+     *  the `slu` engine reads the same copies. From 3.2.10 a file is kept once,
      *  by its SHA-256, for every extension that names it, and a version a
      *  workspace keeps has its own claims on it. Uninstalling your extension
      *  removes the files no other extension uses. Throws a TypeError for a spec
@@ -6551,7 +6553,7 @@ export interface ModelMaskKind {
 }
 
 /** Models that find things in photos, run on the person's computer.
- *  Needs Safelight 3.2.11. */
+ *  Needs Safelight 3.2.10. */
 export interface ImageModelsAPI {
     /** Register a mask component kind drawn from what `kind.model` finds, in
      *  one call: Masking lists it and makes it at once from its menus (there is
@@ -9849,13 +9851,21 @@ export interface DevtoolsRender {
 
 export type LockOwner = "safelight" | "slu";
 
+/** Who holds a writer lock. `machine` is the system it was taken on, absent from
+ *  locks written before 3.2.10. */
 export interface LockInfo {
     app: LockOwner;
     pid: number;
     host: string;
+    machine?: string;
     since: number;
     refreshedAt: number;
 }
+
+/** Where a lock's holder runs: this system, another system that answers this
+ *  computer's host name (Windows and a Linux system running on it do), another
+ *  computer, or unknown when the lock names no host. */
+export type LockHolderPlace = "this-system" | "other-system" | "other-computer" | "unknown";
 
 // src/state/shared-settings.ts
 

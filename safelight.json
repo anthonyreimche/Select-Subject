@@ -1,7 +1,7 @@
 {
   "id": "select-subject",
   "name": "Select Subject",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A one-click mask component for the photo's main subject, found on your computer by a model that follows fine edges closely. Fine-tune it with Edge and Feather.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",
@@ -10,7 +10,7 @@
   "keywords": ["mask", "select subject", "subject", "segmentation", "portrait", "selection"],
   "repository": "anthonyreimche/Select-Subject",
   "worksWith": ["anthonyreimche/masking"],
-  "minAppVersion": "3.2.11",
+  "minAppVersion": "3.2.10",
   "permissions": {
     "network": [
       "https://huggingface.co",

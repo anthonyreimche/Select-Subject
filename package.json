@@ -1,7 +1,7 @@
 {
   "name": "safelight-select-subject",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Select Subject extension for Safelight: a one-click mask component for the photo's main subject, found by a model that runs on your computer.",
   "type": "module",
   "scripts": {

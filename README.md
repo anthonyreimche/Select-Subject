@@ -17,7 +17,7 @@ Invert, add, subtract and intersect it with Masking's other components as usual:
 
 ## Things to know
 
-- Needs Safelight 3.2.11 or later, which runs the model and draws the selection.
+- Needs Safelight 3.2.10 or later, which runs the model and draws the selection.
 - The subject is found once per photo and kept with the photo. Switching to **Select Background**, reopening the photo or exporting it never looks again, and the photo draws the same on a computer without the model.
 - A selection follows the photo, not its edit: changing the exposure or the white balance never makes it look again. Replacing the file or rotating the photo does.
 - The model needs a graphics card Safelight can use. On a computer without one, the component says so and stays empty, unless the photo was already looked at elsewhere.
