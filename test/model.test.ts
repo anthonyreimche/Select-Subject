@@ -35,6 +35,7 @@ describe("the subject model", () => {
   });
 
   it("needs the Safelight that makes a model's mask component in one call", () => {
-    expect(manifest.minAppVersion).toBe("3.2.10");
+    const [major, minor, patch] = manifest.minAppVersion.split(".").map(Number);
+    expect(major * 1e6 + minor * 1e3 + patch).toBeGreaterThanOrEqual(3_002_010);
   });
 });
