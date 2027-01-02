@@ -13,6 +13,8 @@ The subject is found on your computer, by a model that runs on your graphics car
    - **Edge** grows (right) or shrinks (left) the selection's outline.
    - **Feather** softens its edge.
 
+![Select Subject picks out a small bird on a banana leaf, and the mask's Exposure brightens only the bird.](media/clip-bird.webp)
+
 Invert, add, subtract and intersect it with Masking's other components as usual: the subject with a brush adding a hat it missed, say.
 
 ## Things to know

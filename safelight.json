@@ -1,9 +1,14 @@
 {
   "id": "select-subject",
   "name": "Select Subject",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "A one-click mask component for the photo's main subject, found on your computer by a model that follows fine edges closely. Fine-tune it with Edge and Feather.",
   "icon": "https://cdn.jsdelivr.net/gh/anthonyreimche/Select-Subject@main/media/icon-2.jpg",
+  "screenshots": [
+    "https://cdn.jsdelivr.net/gh/anthonyreimche/Select-Subject@main/media/still.webp",
+    "https://cdn.jsdelivr.net/gh/anthonyreimche/Select-Subject@main/media/clip-bird.webp",
+    "https://cdn.jsdelivr.net/gh/anthonyreimche/Select-Subject@main/media/panel.webp"
+  ],
   "author": "Anthony Reimche",
   "main": "dist/index.js",
   "license": "GPL-3.0-or-later",
